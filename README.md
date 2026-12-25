@@ -54,3 +54,5 @@ Population inputs: `population.csv` columns code,2025-12,2026-05 (SGIS provincia
 - [MOIS 2026-07 administrative change](https://mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000052&nttId=127039).
 - [Korea Power Exchange 5-minute archive](https://openapi.kpx.or.kr/sukub.do), [official public-data metadata](https://www.data.go.kr/data/15099819/fileData.do).
 - [PyIceberg API documentation](https://py.iceberg.apache.org/api/) and [catalog configuration](https://py.iceberg.apache.org/configuration/).
+
+Snapshot history presents selected complete checkpoints. An Iceberg overwrite can emit intermediate delete and append snapshots; intermediate delete states are not shown as published historical checkpoints.
