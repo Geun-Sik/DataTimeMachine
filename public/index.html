@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101725"><title>Data Time Machine | GS Lee Lab</title><link rel="stylesheet" href="style.css"></head>
+<body><header><a class="brand" href="https://gsleelab.com/" aria-label="GS Lee Lab 홈"><span class="logo">◈</span><span>GS LEE LAB<small>DATA ENGINEERING</small></span></a><a class="repo" href="https://github.com/Geun-Sik/DataTimeMachine">GitHub ↗</a></header>
+<main><section class="intro"><div><p class="eyebrow"><i></i> LAKEHOUSE / TIME TRAVEL</p><h1>Data Time Machine<span>.</span></h1><p>과거의 데이터 상태를 그대로 조회하고 비교하는 데이터 버전 관리 실험실</p></div><div class="engine"><span>ENGINE</span><strong>Apache Iceberg</strong><small id="versions">실제 실행 결과 로딩 중</small></div></section>
+<div class="notice">공공데이터 공식 원본으로 재구성한 역사적 스냅샷입니다. 자료 기준일과 실제 Iceberg 커밋 시각을 구분합니다. 공개 페이지는 검증된 읽기 전용 결과이며 운영 데이터를 변경하지 않습니다.</div>
+<section class="tabs" aria-label="데이터셋"><button id="population" aria-pressed="true">인구 · 행정구역</button><button id="electricity" aria-pressed="false">전력 · 5분 실측</button><span id="source"></span></section>
+<section class="metrics" id="metrics" aria-live="polite"></section>
+<section class="workspace"><aside class="panel"><div class="pt"><h2>Snapshot history</h2><span id="historyCount" class="badge"></span></div><p class="muted">Iceberg의 실제 스냅샷 ID</p><div id="timeline"></div></aside>
+<section class="panel compare"><div class="pt"><h2>Time travel</h2><span class="badge green">READ ONLY</span></div><p class="muted">스냅샷 선택 후 과거 상태를 비교합니다.</p>
+<div class="selectors"><label>기준 스냅샷 A<select id="base"></select></label><span class="arrow">→</span><label>비교 스냅샷 B<select id="target"></select></label></div>
+<div id="metadata" class="meta"></div><div id="delta" class="delta"></div><div id="chart" class="chart" aria-label="스냅샷 비교 차트"></div>
+<div class="table-wrap"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div><div id="foot" class="muted foot"></div>
+</section></section>
+<section class="lower"><article class="panel"><div class="pt"><h2>Rollback lab</h2><span class="badge green">VERIFIED</span></div><p>별도 Iceberg 샌드박스에서 실제 롤백 후 최신 스냅샷이 계속 조회되는지 검증했습니다.</p><div id="rollbackEvidence" class="rollback"></div><button id="simulate" class="action">선택한 A 스냅샷으로 복원 미리보기</button><p id="simulation" class="muted" aria-live="polite">미리보기는 브라우저의 표시 상태만 변경합니다.</p></article>
+<article class="panel"><div class="pt"><h2>Data quality / lineage</h2><span class="badge green">VALIDATED</span></div><div id="checks" class="checks"></div><div class="flow"><span>MOIS / KPX CSV</span><b>→</b><span>PyArrow</span><b>→</b><span>Iceberg / Parquet</span><b>→</b><span>DuckDB</span><b>→</b><span>Read-only export</span></div><p class="muted">SQLite 로컬 카탈로그 · 원본 SHA-256 · 중복 검사 · 스냅샷별 스캔 · DuckDB 집계</p></article></section>
+<section class="panel provenance"><h2>Source receipts</h2><p class="muted">원본 출처 및 재현 가능한 해시. API 키에 의존하지 않는 역사적 데이터입니다.</p><div id="receipts"></div></section>
+<footer><span>Data Time Machine © GS Lee Lab</span><span>Apache Iceberg · PyArrow · DuckDB / Local SQL catalog</span></footer>
+</main><script src="app.js" defer></script></body></html>
